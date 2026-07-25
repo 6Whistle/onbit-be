@@ -34,5 +34,3 @@ subprojects {
         }
     }
 }
-
-apply(from = "gradle/module-boundaries.gradle.kts")

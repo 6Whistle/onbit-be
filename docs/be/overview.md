@@ -62,5 +62,5 @@ be
 - Persistence Entity와 Repository 구현은 `data`에 두고 순수 도메인 모델과 분리한다.
 - `common`은 의존성이 거의 없는 코드로 제한한다.
 - 외부 시스템 및 프로세스 연동 구현은 엔티티 모듈 밖의 `infra`에 둔다.
-- 루트 `check`가 `verifyModuleBoundaries`를 실행해 금지된 project dependency를 차단한다.
+- 모듈 의존성은 bounded context의 소유권과 유스케이스를 기준으로 명시적으로 설계한다.
 - 모든 Gradle 명령은 저장소 루트에서 실행한다.

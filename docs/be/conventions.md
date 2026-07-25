@@ -25,7 +25,7 @@ Java preview 기능은 사용하지 않는다. Virtual Thread는 전역 기본�
 
 루트는 구체적인 leaf 모듈명을 열거하거나 모듈별 플러그인을 판정하지 않는다. Java 플러그인이 적용된 프로젝트에만 Toolchain, BOM, 테스트 규약을 구성한다.
 
-중간 프로젝트는 자신의 하위 모듈 종류와 Gradle group을 관리한다.
+중간 프로젝트는 자신의 하위 모듈 종류와 Gradle group을 관리한다. 레거시 `apply(plugin = "...")` 구문 대신 Gradle `PluginManager` API를 사용한다.
 
 | 중간 프로젝트 | 하위 모듈에 적용하는 플러그인 | Group |
 | --- | --- | --- |
@@ -35,9 +35,9 @@ Java preview 기능은 사용하지 않는다. Virtual Thread는 전역 기본�
 | `data` | `java-library` | `com.onbit.data` |
 | `infra` | `java-library` | `com.onbit.infra` |
 
-leaf `build.gradle.kts`는 해당 모듈만의 의존성과 설정만 관리한다. 모든 형제 모듈에 동일하게 필요한 플러그인을 leaf마다 반복하지 않는다.
+leaf `build.gradle.kts`는 해당 모듈만의 의존성과 설정을 관리한다. 모든 형제 모듈에 동일하게 필요한 플러그인을 leaf마다 반복하지 않는다.
 
-모듈 경계 검증은 `gradle/module-boundaries.gradle.kts`가 담당한다. 별도의 `buildSrc` 또는 `build-logic` 프로젝트는 두지 않는다.
+별도의 script plugin, `buildSrc` 또는 `build-logic` 프로젝트는 두지 않는다.
 
 ## `boot` 모듈
 

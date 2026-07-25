@@ -1,4 +1,4 @@
 subprojects {
     group = "com.onbit.infra"
-    apply(plugin = "java-library")
+    pluginManager.apply("java-library")
 }

@@ -1,5 +1,5 @@
 subprojects {
     group = "com.onbit.boot"
-    apply(plugin = "java-library")
-    apply(plugin = "org.springframework.boot")
+    pluginManager.apply("java-library")
+    pluginManager.apply("org.springframework.boot")
 }

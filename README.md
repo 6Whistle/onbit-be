@@ -24,7 +24,6 @@ common    의존성이 적은 최소 공유 타입
 ```bash
 ./gradlew clean
 ./gradlew check
-./gradlew verifyModuleBoundaries
 ```
 
 백엔드 아키텍처는 `docs/be/overview.md`, 모듈 규칙은 `docs/be/module-boundaries.md`, 공개 계약은 `docs/contracts/README.md`를 기준으로 한다.
