@@ -1,9 +1,9 @@
-package com.onbit.platform;
+package com.onbit;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-@SpringBootApplication(scanBasePackages = "com.onbit")
+@SpringBootApplication
 public class PlatformApplication {
 
     public static void main(String[] args) {

@@ -43,6 +43,8 @@ leaf `build.gradle.kts`는 해당 모듈만의 의존성과 설정을 관리한�
 
 `boot` 모듈은 독립 실행 가능한 애플리케이션이다. 필요한 `domain`, `data`, `infra`, `common` 모듈을 조합하고 런타임 설정과 진입점을 제공한다.
 
+각 boot 애플리케이션의 `@SpringBootApplication` 진입점은 `com.onbit` 패키지에 둔다. Spring Boot의 기본 component scan이 `com.onbit` 아래의 애플리케이션, data, infra adapter를 탐색하게 하며 별도의 `scanBasePackages` 문자열은 선언하지 않는다.
+
 공유 로직을 `boot`에 쌓아 두지 않는다. 여러 `boot` 모듈이 같은 로직을 사용한다면 그 책임이 `domain`, `data`, `infra` 또는 제한된 공유 모듈 중 어디에 속하는지 먼저 판단한다.
 
 `boot/streaming`에는 스트리밍 WAS의 실행 책임과 유스케이스 조율을 둔다. FFmpeg 명령 실행이나 AWS API 호출 같은 기술 구현은 `infra`에 둔다.

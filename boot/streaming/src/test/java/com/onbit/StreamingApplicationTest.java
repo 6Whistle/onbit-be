@@ -1,10 +1,10 @@
-package com.onbit.admin;
+package com.onbit;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest(classes = AdminApplication.class)
-class AdminApplicationTest {
+@SpringBootTest(classes = StreamingApplication.class)
+class StreamingApplicationTest {
 
     @Test
     void contextLoads() {
