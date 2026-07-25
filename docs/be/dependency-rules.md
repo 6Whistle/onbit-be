@@ -37,4 +37,10 @@
 ./gradlew check
 ```
 
-`check`는 `verifyModuleBoundaries`에 의존한다. 경계를 변경하려면 구현보다 먼저 ADR과 이 문서를 갱신한다.
+루트는 `gradle/module-boundaries.gradle.kts`를 적용한다. 이 스크립트는 프로젝트 의존성 그래프에서 source layer와 target layer를 판정하며 구체적인 leaf 모듈 목록을 열거하지 않는다. `domain/shared-kernel`은 컨텍스트 도메인 간 의존의 유일한 예약 예외다.
+
+`check`는 `verifyModuleBoundaries`에 의존한다. 경계 태스크는 project dependency를 구성 단계에서 문자열 입력으로 변환하므로 configuration cache 저장과 재사용을 지원한다.
+
+`./gradlew check`와 `./gradlew clean`은 Gradle의 멀티 프로젝트 task selector로 모든 하위 프로젝트의 같은 이름 태스크를 실행한다. 루트에서 leaf 태스크를 직접 `dependsOn`으로 나열하지 않는다.
+
+경계를 변경하려면 구현보다 먼저 ADR과 이 문서를 갱신한다.

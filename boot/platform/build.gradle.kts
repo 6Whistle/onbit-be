@@ -1,7 +1,3 @@
-plugins {
-    id("onbit.spring-boot-application")
-}
-
 dependencies {
     implementation(project(":domain:identity"))
     implementation(project(":domain:community"))

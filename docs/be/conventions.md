@@ -12,6 +12,33 @@ Java preview 기능은 사용하지 않는다. Virtual Thread는 전역 기본�
 
 멀티 모듈 백엔드로 시작한다. 초기부터 마이크로서비스로 분리하지 않지만, `boot` 애플리케이션은 필요할 때 독립 배포할 수 있는 경계를 유지한다.
 
+## Gradle 설정 소유권
+
+루트 `build.gradle.kts`는 모든 Java 하위 프로젝트가 공유하는 정책을 관리한다.
+
+- Java 25 Toolchain
+- Spring Boot Gradle Plugin 4.1.0 버전
+- `SpringBootPlugin.BOM_COORDINATES` 기반 Spring Boot BOM
+- Maven Central 저장소
+- JUnit Jupiter와 JUnit Platform
+- 프로젝트 버전
+
+루트는 구체적인 leaf 모듈명을 열거하거나 모듈별 플러그인을 판정하지 않는다. Java 플러그인이 적용된 프로젝트에만 Toolchain, BOM, 테스트 규약을 구성한다.
+
+중간 프로젝트는 자신의 하위 모듈 종류와 Gradle group을 관리한다.
+
+| 중간 프로젝트 | 하위 모듈에 적용하는 플러그인 | Group |
+| --- | --- | --- |
+| `boot` | `java-library`, `org.springframework.boot` | `com.onbit.boot` |
+| `common` | `java-library` | `com.onbit.common` |
+| `domain` | `java-library` | `com.onbit.domain` |
+| `data` | `java-library` | `com.onbit.data` |
+| `infra` | `java-library` | `com.onbit.infra` |
+
+leaf `build.gradle.kts`는 해당 모듈만의 의존성과 설정만 관리한다. 모든 형제 모듈에 동일하게 필요한 플러그인을 leaf마다 반복하지 않는다.
+
+모듈 경계 검증은 `gradle/module-boundaries.gradle.kts`가 담당한다. 별도의 `buildSrc` 또는 `build-logic` 프로젝트는 두지 않는다.
+
 ## `boot` 모듈
 
 `boot` 모듈은 독립 실행 가능한 애플리케이션이다. 필요한 `domain`, `data`, `infra`, `common` 모듈을 조합하고 런타임 설정과 진입점을 제공한다.
