@@ -29,7 +29,7 @@ Java preview 기능은 사용하지 않는다. Virtual Thread는 전역 기본�
 
 | 중간 프로젝트 | 하위 모듈에 적용하는 플러그인 | Group |
 | --- | --- | --- |
-| `boot` | `java-library`, `org.springframework.boot` | `com.onbit.boot` |
+| `boot` | `java`, `org.springframework.boot` | `com.onbit.boot` |
 | `common` | `java-library` | `com.onbit.common` |
 | `domain` | `java-library` | `com.onbit.domain` |
 | `data` | `java-library` | `com.onbit.data` |
