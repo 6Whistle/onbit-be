@@ -14,8 +14,8 @@
 ```text
 boot      실행 애플리케이션: platform, streaming, admin, batch
 domain    바운디드 컨텍스트: identity, community, broadcast, streaming, chat
-data      Persistence Entity와 Repository Adapter
-infra     AWS, Redis, FFmpeg Adapter
+data      RDB·Redis 기반과 목적별 Repository Adapter
+infra     AWS, FFmpeg Adapter
 common    의존성이 적은 최소 공유 타입
 ```
 
@@ -26,7 +26,7 @@ common    의존성이 적은 최소 공유 타입
 ./gradlew check
 ```
 
-백엔드 아키텍처는 `docs/be/overview.md`, 모듈 규칙은 `docs/be/module-boundaries.md`, 공개 계약은 `docs/contracts/README.md`를 기준으로 한다.
+제품 기획, 도메인 설계와 상세 계약 문서는 별도의 private 문서 저장소에서 관리한다. 이 저장소는 실행 가능한 백엔드 코드와 공개 개요만 소유한다.
 
 ## License
 
