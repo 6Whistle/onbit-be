@@ -13,8 +13,9 @@
 
 ```text
 boot      실행 애플리케이션: platform, streaming, admin, batch
-domain    바운디드 컨텍스트: identity, community, broadcast, streaming, chat
-data      RDB·Redis 기반과 목적별 Repository Adapter
+context   바운디드 컨텍스트: identity, community, broadcast, streaming, chat
+data      컨텍스트를 모르는 RDB·Redis 공용 기술 기반
+query     소비자별 읽기 모델: platform, admin
 infra     AWS, FFmpeg Adapter
 common    의존성이 적은 최소 공유 타입
 ```

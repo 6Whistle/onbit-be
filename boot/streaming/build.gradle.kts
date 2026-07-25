@@ -1,9 +1,11 @@
 dependencies {
-    implementation(project(":domain:streaming"))
-    implementation(project(":data:data-streaming"))
-    implementation(project(":infra:aws"))
-    implementation(project(":infra:ffmpeg"))
+    implementation(project(":context:streaming"))
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
+
+    runtimeOnly(project(":data:data-rdb"))
+    runtimeOnly(project(":data:data-redis"))
+    runtimeOnly(project(":infra:aws"))
+    runtimeOnly(project(":infra:ffmpeg"))
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testRuntimeOnly("com.h2database:h2")
