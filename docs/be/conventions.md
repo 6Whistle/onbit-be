@@ -67,12 +67,12 @@ JPA 애노테이션, Spring Web 타입, FFmpeg 명령, AWS SDK 타입을 포함�
 
 목적별 데이터 모듈은 각 실행 애플리케이션의 조회 및 저장 요구를 제공한다.
 
-- `admin-data`
-- `platform-data`
-- `streaming-data`
-- `batch-data`
+- `data-admin`
+- `data-platform`
+- `data-streaming`
+- `data-batch`
 
-`data/core`에는 공통 JPA 설정, Converter, Outbox 지원처럼 영속성 모듈에서 실제로 공유하는 기반만 둔다. 도메인 규칙이나 모든 Persistence Entity를 한곳에 모으지 않는다.
+`data/data-rdb`에는 공통 JPA 설정, Converter, Outbox 지원처럼 관계형 영속성 모듈에서 실제로 공유하는 기반만 둔다. `data/data-redis`에는 Redis 기반의 일시적 상태와 캐시 Adapter를 둔다. 도메인 규칙이나 모든 Persistence Entity를 한곳에 모으지 않는다.
 
 ## `common` 모듈
 
@@ -83,7 +83,6 @@ JPA 애노테이션, Spring Web 타입, FFmpeg 명령, AWS SDK 타입을 포함�
 `infra` 모듈은 외부 시스템 또는 외부 프로세스와의 기술적 연동을 구현한다.
 
 - `infra/aws`: S3, SQS 등 AWS 및 로컬 에뮬레이터 연동
-- `infra/redis`: Pub/Sub, 캐시, 일시적 상태 연동
 - `infra/ffmpeg`: FFmpeg 프로세스 실행, 제어, 결과 해석
 
 ## 문서화

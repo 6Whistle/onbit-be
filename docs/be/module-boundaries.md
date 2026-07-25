@@ -24,14 +24,14 @@ onbit-be
 ├─ common
 │  └─ core
 ├─ data
-│  ├─ core
-│  ├─ admin-data
-│  ├─ platform-data
-│  ├─ streaming-data
-│  └─ batch-data
+│  ├─ data-rdb
+│  ├─ data-redis
+│  ├─ data-admin
+│  ├─ data-platform
+│  ├─ data-streaming
+│  └─ data-batch
 └─ infra
    ├─ aws
-   ├─ redis
    └─ ffmpeg
 ```
 
@@ -123,19 +123,21 @@ onbit-be
 
 초기 모듈:
 
-- `core`
-- `admin-data`
-- `platform-data`
-- `streaming-data`
-- `batch-data`
+- `data-rdb`
+- `data-redis`
+- `data-admin`
+- `data-platform`
+- `data-streaming`
+- `data-batch`
 
 책임:
 
-- `core`: 공통 JPA 설정, Converter, Outbox 같은 최소 영속성 기반
-- `admin-data`: 운영 및 관리용 Projection과 조회
-- `platform-data`: Identity, Community, Broadcast, Chat의 Persistence Entity와 Repository 구현
-- `streaming-data`: Streaming의 Persistence Entity와 Repository 구현
-- `batch-data`: 배치 처리용 Projection과 조회
+- `data-rdb`: 공통 JPA 설정, Converter, Outbox 같은 최소 관계형 영속성 기반
+- `data-redis`: 인증 검증 챌린지, 세션, 캐시와 일시적 상태의 Redis Adapter
+- `data-admin`: 운영 및 관리용 Projection과 조회
+- `data-platform`: Identity, Community, Broadcast, Chat의 Persistence Entity와 Repository 구현
+- `data-streaming`: Streaming의 Persistence Entity와 Repository 구현
+- `data-batch`: 배치 처리용 Projection과 조회
 
 ## `infra`
 
@@ -144,13 +146,11 @@ onbit-be
 초기 모듈:
 
 - `aws`
-- `redis`
 - `ffmpeg`
 
 책임:
 
 - `aws`: AWS 호환 로컬 서비스와 실제 AWS 서비스 연동
-- `redis`: 인증 검증 챌린지와 세션, Pub/Sub, 캐시, 일시적 상태 연동
 - `ffmpeg`: FFmpeg 프로세스 실행과 제어
 
 ## 의존성 원칙

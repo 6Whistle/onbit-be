@@ -21,7 +21,7 @@
 | `infra` | `com.onbit.infra` |
 | `common` | `com.onbit.common` |
 
-이 규칙은 `boot/streaming`과 `domain/streaming`, `common/core`와 `data/core`처럼 leaf 이름이 같은 모듈의 component 좌표 충돌을 막는다.
+이 규칙은 `boot/streaming`과 `domain/streaming`처럼 leaf 이름이 같은 모듈의 component 좌표 충돌을 막는다.
 
 ## 빌드
 

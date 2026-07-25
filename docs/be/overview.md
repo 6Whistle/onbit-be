@@ -34,14 +34,14 @@ be
 ├─ common
 │  └─ core
 ├─ data
-│  ├─ core
-│  ├─ admin-data
-│  ├─ platform-data
-│  ├─ streaming-data
-│  └─ batch-data
+│  ├─ data-rdb
+│  ├─ data-redis
+│  ├─ data-admin
+│  ├─ data-platform
+│  ├─ data-streaming
+│  └─ data-batch
 └─ infra
    ├─ aws
-   ├─ redis
    └─ ffmpeg
 ```
 

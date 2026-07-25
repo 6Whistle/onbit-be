@@ -22,11 +22,12 @@ Domain Entity는 `be/domain/*`에 둔다. 식별자, 상태, 상태 전이, 비�
 
 Persistence Entity는 `be/data/*`에 둔다. 테이블 관계, 인덱스, ORM 매핑, 낙관적 잠금 같은 저장 기술을 표현한다.
 
-- `data/platform-data`: Identity, Community, Broadcast, Chat 저장 모델
-- `data/streaming-data`: StreamSession과 스트리밍 작업 상태 저장 모델
-- `data/admin-data`: 운영 조회를 위한 Projection
-- `data/batch-data`: 정리 및 후처리 조회를 위한 Projection
-- `data/core`: 공통 JPA 설정, Converter, Outbox 같은 최소 기반
+- `data/data-platform`: Identity, Community, Broadcast, Chat 저장 모델
+- `data/data-streaming`: StreamSession과 스트리밍 작업 상태 저장 모델
+- `data/data-admin`: 운영 조회를 위한 Projection
+- `data/data-batch`: 정리 및 후처리 조회를 위한 Projection
+- `data/data-rdb`: 공통 JPA 설정, Converter, Outbox 같은 최소 관계형 기반
+- `data/data-redis`: 인증 검증 챌린지, 세션, 캐시와 일시적 상태
 
 ## Repository 원칙
 

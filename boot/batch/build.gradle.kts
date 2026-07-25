@@ -1,7 +1,7 @@
 dependencies {
     implementation(project(":domain:broadcast"))
     implementation(project(":domain:streaming"))
-    implementation(project(":data:batch-data"))
+    implementation(project(":data:data-batch"))
     implementation(project(":infra:aws"))
     implementation("org.springframework.boot:spring-boot-starter")
 

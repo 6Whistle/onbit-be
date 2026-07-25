@@ -3,7 +3,7 @@ dependencies {
     implementation(project(":domain:community"))
     implementation(project(":domain:broadcast"))
     implementation(project(":domain:chat"))
-    implementation(project(":data:admin-data"))
+    implementation(project(":data:data-admin"))
     implementation("org.springframework.boot:spring-boot-starter-webmvc")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")

@@ -8,13 +8,13 @@ include(
     ":domain:broadcast",
     ":domain:streaming",
     ":domain:chat",
-    ":data:core",
-    ":data:platform-data",
-    ":data:streaming-data",
-    ":data:admin-data",
-    ":data:batch-data",
+    ":data:data-rdb",
+    ":data:data-redis",
+    ":data:data-platform",
+    ":data:data-streaming",
+    ":data:data-admin",
+    ":data:data-batch",
     ":infra:aws",
-    ":infra:redis",
     ":infra:ffmpeg",
     ":boot:platform",
     ":boot:streaming",
@@ -31,15 +31,15 @@ project(":domain:community").projectDir = file("domain/community")
 project(":domain:broadcast").projectDir = file("domain/broadcast")
 project(":domain:streaming").projectDir = file("domain/streaming")
 project(":domain:chat").projectDir = file("domain/chat")
-project(":data:core").projectDir = file("data/core")
+project(":data:data-rdb").projectDir = file("data/data-rdb")
+project(":data:data-redis").projectDir = file("data/data-redis")
 project(":data").projectDir = file("data")
-project(":data:platform-data").projectDir = file("data/platform-data")
-project(":data:streaming-data").projectDir = file("data/streaming-data")
-project(":data:admin-data").projectDir = file("data/admin-data")
-project(":data:batch-data").projectDir = file("data/batch-data")
+project(":data:data-platform").projectDir = file("data/data-platform")
+project(":data:data-streaming").projectDir = file("data/data-streaming")
+project(":data:data-admin").projectDir = file("data/data-admin")
+project(":data:data-batch").projectDir = file("data/data-batch")
 project(":infra:aws").projectDir = file("infra/aws")
 project(":infra").projectDir = file("infra")
-project(":infra:redis").projectDir = file("infra/redis")
 project(":infra:ffmpeg").projectDir = file("infra/ffmpeg")
 project(":boot:platform").projectDir = file("boot/platform")
 project(":boot").projectDir = file("boot")
