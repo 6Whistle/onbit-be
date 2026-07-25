@@ -72,7 +72,7 @@ JPA 애노테이션, Spring Web 타입, FFmpeg 명령, AWS SDK 타입을 포함�
 - `data-streaming`
 - `data-batch`
 
-`data/data-rdb`에는 공통 JPA 설정, Converter, Outbox 지원처럼 관계형 영속성 모듈에서 실제로 공유하는 기반만 둔다. `data/data-redis`에는 Redis 기반의 일시적 상태와 캐시 Adapter를 둔다. 도메인 규칙이나 모든 Persistence Entity를 한곳에 모으지 않는다.
+`data/data-rdb`에는 공통 JPA 설정, Converter, Outbox 지원처럼 관계형 영속성 모듈에서 실제로 공유하는 기반만 둔다. `data/data-redis`에는 Redis 연결, 직렬화, Template, 공통 Key와 TTL 같은 도메인 독립 기술 기반만 둔다. 실제 저장 Adapter는 도메인을 아는 목적별 data 모듈에서 구현한다.
 
 ## `common` 모듈
 

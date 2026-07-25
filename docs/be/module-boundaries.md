@@ -133,9 +133,9 @@ onbit-be
 책임:
 
 - `data-rdb`: 공통 JPA 설정, Converter, Outbox 같은 최소 관계형 영속성 기반
-- `data-redis`: 인증 검증 챌린지, 세션, 캐시와 일시적 상태의 Redis Adapter
+- `data-redis`: Redis 연결, 직렬화, Template, 공통 Key와 TTL 같은 도메인 독립 기술 기반
 - `data-admin`: 운영 및 관리용 Projection과 조회
-- `data-platform`: Identity, Community, Broadcast, Chat의 Persistence Entity와 Repository 구현
+- `data-platform`: Identity, Community, Broadcast, Chat의 RDB 및 Redis 저장 Adapter 구현
 - `data-streaming`: Streaming의 Persistence Entity와 Repository 구현
 - `data-batch`: 배치 처리용 Projection과 조회
 

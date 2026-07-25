@@ -1,2 +1,2 @@
-/** Redis-backed ephemeral-state and cache adapters. */
+/** Shared Redis configuration and technical primitives without domain adapters. */
 package com.onbit.data.redis;

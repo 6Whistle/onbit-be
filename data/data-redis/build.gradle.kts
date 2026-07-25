@@ -1,4 +1,3 @@
 dependencies {
-    implementation(project(":domain:identity"))
-    implementation(project(":domain:chat"))
+    api("org.springframework.boot:spring-boot-starter-data-redis")
 }
