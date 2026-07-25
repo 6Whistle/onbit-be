@@ -1,5 +1,5 @@
 plugins {
-    id("org.springframework.boot")
+    id("onbit.spring-boot-application")
 }
 
 dependencies {
