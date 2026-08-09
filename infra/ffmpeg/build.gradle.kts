@@ -1,3 +1,3 @@
 dependencies {
-    implementation(project(":domain:streaming"))
+    implementation(project(":context:streaming"))
 }
